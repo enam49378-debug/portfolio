@@ -4064,6 +4064,20 @@ body.season-active .chibi-float {
 .games-grid {
   grid-template-columns: repeat(3, 1fr);
 }
+.game-thumb-cover {
+  padding: 0;
+  overflow: hidden;
+}
+.game-thumb-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.game-card:hover .game-thumb-banner {
+  transform: scale(1.05);
+}
 @media (max-width: 960px) {
   .games-grid {
     grid-template-columns: repeat(2, 1fr);
