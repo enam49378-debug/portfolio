@@ -3650,24 +3650,210 @@ nav.scrolled {
 }
 
 /* ═══════════════════════════════════════════
-   MODO ANIVERSARIO — FIESTA MINECRAFT + CHIBI BAILARÍN
+   MOTOR DE TEMÁTICAS FESTIVAS (TRANSFORMACIÓN TOTAL)
+   Chile 18 Sep · Halloween · Navidad · Año Nuevo · San Valentín · Aniversario
    ═══════════════════════════════════════════ */
-body.anniversary-mode {
-  --green: #f5c842;
-  --green-dim: #c99a1e;
-  --border: rgba(245, 200, 66, 0.28);
-}
-body.anniversary-mode::before {
+
+/* 1. 🇨🇱 FIESTAS PATRIAS CHILE (18 de septiembre) */
+body.season-chile {
+  --bg: #0b0e18;
+  --surface: #121728;
+  --surface2: #192038;
+  --green: #e63946;
+  --green-dim: #1d4ed8;
+  --border: rgba(230, 57, 70, 0.32);
+  --season-accent: #e63946;
+  --season-accent2: #1d4ed8;
   background-image:
-    linear-gradient(rgba(245, 200, 66, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 200, 66, 0.035) 1px, transparent 1px);
+    radial-gradient(ellipse 60% 45% at 15% 15%, rgba(29, 78, 216, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 80%, rgba(230, 57, 70, 0.14), transparent 70%);
 }
-body.anniversary-mode .chibi-float {
-  filter: drop-shadow(0 0 32px rgba(245, 200, 66, 0.4));
+body.season-chile #about::before,
+body.season-chile #work::before,
+body.season-chile #commissions::before,
+body.season-chile #games::before,
+body.season-chile #contact::before {
+  background: repeating-linear-gradient(90deg, #1d4ed8 0 18px, #ffffff 18px 36px, #e63946 36px 54px);
+  opacity: 0.75;
 }
 
-/* Canvas confeti + cohetes */
-.anniv-canvas {
+/* 2. 🎃 HALLOWEEN (Octubre) */
+body.season-halloween {
+  --bg: #0c0712;
+  --surface: #150e1f;
+  --surface2: #1f142e;
+  --green: #ff7b1c;
+  --green-dim: #a855f7;
+  --border: rgba(255, 123, 28, 0.3);
+  --season-accent: #ff7b1c;
+  --season-accent2: #a855f7;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 20% 20%, rgba(168, 85, 247, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 80% 75%, rgba(255, 123, 28, 0.14), transparent 70%);
+}
+body.season-halloween #about::before,
+body.season-halloween #work::before,
+body.season-halloween #commissions::before,
+body.season-halloween #games::before,
+body.season-halloween #contact::before {
+  background: repeating-linear-gradient(90deg, #ff7b1c 0 16px, #a855f7 16px 32px);
+  opacity: 0.72;
+}
+
+/* 3. 🎄 NAVIDAD (Diciembre) */
+body.season-navidad {
+  --bg: #070d14;
+  --surface: #0f1824;
+  --surface2: #162233;
+  --green: #ef4444;
+  --green-dim: #22c55e;
+  --border: rgba(239, 68, 68, 0.28);
+  --season-accent: #ef4444;
+  --season-accent2: #22c55e;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 20% 15%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 75%, rgba(239, 68, 68, 0.12), transparent 70%);
+}
+body.season-navidad #about::before,
+body.season-navidad #work::before,
+body.season-navidad #commissions::before,
+body.season-navidad #games::before,
+body.season-navidad #contact::before {
+  background: repeating-linear-gradient(90deg, #ef4444 0 16px, #ffffff 16px 26px, #22c55e 26px 42px);
+  opacity: 0.75;
+}
+
+/* 4. 🎆 AÑO NUEVO (31 dic - 3 ene) */
+body.season-anonuevo {
+  --bg: #070a14;
+  --surface: #101526;
+  --surface2: #171e36;
+  --green: #38bdf8;
+  --green-dim: #f5c842;
+  --border: rgba(56, 189, 248, 0.3);
+  --season-accent: #38bdf8;
+  --season-accent2: #f5c842;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 25% 20%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 75% 80%, rgba(245, 200, 66, 0.12), transparent 70%);
+}
+body.season-anonuevo #about::before,
+body.season-anonuevo #work::before,
+body.season-anonuevo #commissions::before,
+body.season-anonuevo #games::before,
+body.season-anonuevo #contact::before {
+  background: repeating-linear-gradient(90deg, #38bdf8 0 16px, #f5c842 16px 32px);
+  opacity: 0.7;
+}
+
+/* 5. 💘 SAN VALENTÍN (12 - 16 feb) */
+body.season-sanvalentin {
+  --bg: #12080d;
+  --surface: #1d0e16;
+  --surface2: #291420;
+  --green: #ff4d8d;
+  --green-dim: #be123c;
+  --border: rgba(255, 77, 141, 0.3);
+  --season-accent: #ff4d8d;
+  --season-accent2: #ff85b3;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 25% 20%, rgba(255, 77, 141, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 80% 75%, rgba(190, 18, 60, 0.12), transparent 70%);
+}
+body.season-sanvalentin #about::before,
+body.season-sanvalentin #work::before,
+body.season-sanvalentin #commissions::before,
+body.season-sanvalentin #games::before,
+body.season-sanvalentin #contact::before {
+  background: repeating-linear-gradient(90deg, #ff4d8d 0 16px, #ff85b3 16px 32px);
+  opacity: 0.7;
+}
+
+/* 6. 🎉 ANIVERSARIO (24 sep / 24 ene) */
+body.season-aniversario {
+  --bg: #100e08;
+  --surface: #19160d;
+  --surface2: #241f12;
+  --green: #f5c842;
+  --green-dim: #c99a1e;
+  --border: rgba(245, 200, 66, 0.32);
+  --season-accent: #f5c842;
+  --season-accent2: #6fcf4a;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 20% 20%, rgba(245, 200, 66, 0.13), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 80% 75%, rgba(111, 207, 74, 0.1), transparent 70%);
+}
+
+body.season-active .chibi-float {
+  filter: drop-shadow(0 0 32px var(--season-accent, #f5c842));
+}
+
+/* Guirnaldas y luces pixeladas superiores */
+.season-garland {
+  position: fixed;
+  top: 62px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 95;
+  padding: 0 8px;
+}
+.season-garland-chile span {
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 20px solid #e63946;
+  opacity: 0.85;
+  animation: garlandSway 3s ease-in-out infinite;
+}
+.season-garland-chile span:nth-child(3n+1) { border-top-color: #1d4ed8; }
+.season-garland-chile span:nth-child(3n+2) { border-top-color: #ffffff; }
+.season-garland-chile span:nth-child(3n)   { border-top-color: #e63946; }
+
+.season-garland-lights span {
+  width: 10px;
+  height: 12px;
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444;
+  image-rendering: pixelated;
+  animation: lightBlink 1.6s ease-in-out infinite;
+}
+.season-garland-lights span:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+.season-garland-lights span:nth-child(4n+3) { background: #f5c842; box-shadow: 0 0 12px #f5c842; }
+.season-garland-lights span:nth-child(4n)   { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+
+.season-garland-halloween span {
+  width: 10px;
+  height: 10px;
+  background: #ff7b1c;
+  box-shadow: 0 0 12px #ff7b1c;
+  animation: lightBlink 2s ease-in-out infinite;
+}
+.season-garland-halloween span:nth-child(2n) { background: #a855f7; box-shadow: 0 0 12px #a855f7; }
+
+.season-garland-stars span {
+  width: 6px;
+  height: 6px;
+  background: #f5c842;
+  box-shadow: 0 0 10px #f5c842;
+  animation: lightBlink 1.8s ease-in-out infinite;
+}
+.season-garland-stars span:nth-child(2n) { background: #ffffff; box-shadow: 0 0 10px #ffffff; }
+
+@keyframes garlandSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+@keyframes lightBlink {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50%      { opacity: 1;    transform: scale(1.15); }
+}
+
+/* Canvas de partículas */
+.season-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -3677,17 +3863,17 @@ body.anniversary-mode .chibi-float {
   image-rendering: pixelated;
 }
 
-/* Banner de aniversario */
-.anniv-banner {
+/* Banner festivo */
+.season-banner {
   position: fixed;
-  top: 72px;
+  top: 80px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9600;
-  width: min(92vw, 760px);
-  background: rgba(18, 16, 10, 0.94);
-  border: 2px solid #f5c842;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 200, 66, 0.25);
+  width: min(92vw, 780px);
+  background: rgba(12, 14, 18, 0.94);
+  border: 2px solid var(--season-accent, var(--green));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(10px);
   animation: annivDrop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -3695,7 +3881,7 @@ body.anniversary-mode .chibi-float {
   from { opacity: 0; transform: translate(-50%, -24px); }
   to   { opacity: 1; transform: translate(-50%, 0); }
 }
-.anniv-banner-inner {
+.season-banner-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3703,22 +3889,22 @@ body.anniversary-mode .chibi-float {
   padding: 10px 16px;
   flex-wrap: wrap;
 }
-.anniv-banner-text {
+.season-banner-text {
   font-family: 'Space Mono', monospace;
   font-size: 0.72rem;
   color: var(--white);
   letter-spacing: 0.04em;
 }
-.anniv-banner-text strong {
-  color: #f5c842;
+.season-banner-text strong {
+  color: var(--season-accent, var(--green));
 }
-.anniv-banner-actions {
+.season-banner-actions {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.anniv-btn {
-  background: #f5c842;
+.season-btn {
+  background: var(--season-accent, var(--green));
   color: #0d0f0e;
   border: none;
   padding: 6px 12px;
@@ -3728,32 +3914,32 @@ body.anniversary-mode .chibi-float {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: transform 0.15s, background 0.15s;
+  transition: transform 0.15s, filter 0.15s;
 }
-.anniv-btn:hover {
-  background: #ffe074;
+.season-btn:hover {
+  filter: brightness(1.15);
   transform: translateY(-1px);
 }
-.anniv-close {
+.season-close {
   background: transparent;
-  border: 1px solid rgba(245, 200, 66, 0.4);
-  color: #f5c842;
+  border: 1px solid var(--border);
+  color: var(--season-accent, var(--green));
   width: 26px;
   height: 26px;
   cursor: pointer;
   font-size: 0.75rem;
 }
 
-/* Gorrito de fiesta en el Chibi del Hero */
+/* Accesorio pixelado en el Chibi */
 .chibi-hero-hat-wrap {
   margin-bottom: -24px;
   z-index: 3;
   transform: rotate(-8deg);
   pointer-events: none;
 }
-.anniv-party-hat {
-  width: 58px;
-  height: 58px;
+.season-hat {
+  width: 62px;
+  height: 54px;
   image-rendering: pixelated;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
   display: block;
@@ -3796,16 +3982,16 @@ body.anniversary-mode .chibi-float {
   animation: chibiDanceGroove 0.55s ease-in-out infinite;
 }
 @keyframes chibiDanceGroove {
-  0%   { transform: translateY(0)    rotate(-7deg) scaleX(1.08) scaleY(0.92); }
+  0%   { transform: translateY(0)     rotate(-7deg) scaleX(1.08) scaleY(0.92); }
   25%  { transform: translateY(-22px) rotate(0deg)  scaleX(0.92) scaleY(1.1);  }
-  50%  { transform: translateY(0)    rotate(7deg)  scaleX(1.08) scaleY(0.92); }
+  50%  { transform: translateY(0)     rotate(7deg)  scaleX(1.08) scaleY(0.92); }
   75%  { transform: translateY(-20px) rotate(0deg)  scaleX(0.94) scaleY(1.08); }
-  100% { transform: translateY(0)    rotate(-7deg) scaleX(1.08) scaleY(0.92); }
+  100% { transform: translateY(0)     rotate(-7deg) scaleX(1.08) scaleY(0.92); }
 }
 
-.chibi-party-dancer .anniv-party-hat {
-  width: 46px;
-  height: 46px;
+.chibi-party-dancer .season-hat {
+  width: 50px;
+  height: 44px;
   margin-bottom: -18px;
   transform: rotate(8deg);
   z-index: 2;
@@ -3814,14 +4000,14 @@ body.anniversary-mode .chibi-float {
   width: 155px;
   height: auto;
   image-rendering: pixelated;
-  filter: drop-shadow(0 8px 20px rgba(245, 200, 66, 0.45));
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
   display: block;
 }
 
 .chibi-party-bubble {
-  background: rgba(13, 15, 14, 0.94);
-  border: 2px solid #f5c842;
-  color: #f5c842;
+  background: rgba(12, 14, 18, 0.95);
+  border: 2px solid var(--season-accent, var(--green));
+  color: var(--season-accent, var(--green));
   font-family: 'Space Mono', monospace;
   font-size: 0.68rem;
   font-weight: 700;
@@ -3846,22 +4032,25 @@ body.anniversary-mode .chibi-float {
   justify-content: space-between;
   font-family: 'Space Mono', monospace;
   font-size: 1.1rem;
-  color: #f5c842;
-  text-shadow: 0 0 10px rgba(245, 200, 66, 0.8);
+  color: var(--season-accent, var(--green));
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
 }
 .chibi-party-notes span {
   animation: noteBounce 1.1s ease-in-out infinite;
 }
-.chibi-party-notes span:nth-child(2) { animation-delay: 0.25s; color: #6fcf4a; }
-.chibi-party-notes span:nth-child(3) { animation-delay: 0.5s; color: #a855f7; }
+.chibi-party-notes span:nth-child(2) { animation-delay: 0.25s; color: var(--season-accent2, #ffffff); }
+.chibi-party-notes span:nth-child(3) { animation-delay: 0.5s; color: #ffffff; }
 @keyframes noteBounce {
   0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.6; }
   50%      { transform: translateY(-16px) scale(1.2); opacity: 1; }
 }
 
 @media (max-width: 768px) {
-  .anniv-banner {
-    top: 62px;
+  .season-garland {
+    top: 56px;
+  }
+  .season-banner {
+    top: 72px;
     width: 94vw;
   }
   .chibi-party-img {
