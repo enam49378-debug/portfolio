@@ -352,13 +352,41 @@
   <!-- GAMES -->
   <section id="games">
     <div class="section-inner">
-      <div class="section-label fade-in">// Minijuegos</div>
+      <div class="section-label fade-in">// Juegos &amp; Proyectos</div>
       <h2 class="section-title fade-in">Juegos <span style="color:var(--green)">personalizados</span></h2>
-      <p class="section-subtitle fade-in" style="margin-bottom:32px;">Experiencias interactivas hechas a mano inspiradas en mis animaciones favoritas.</p>
+      <p class="section-subtitle fade-in" style="margin-bottom:32px;">Proyectos y minijuegos jugables hechos a mano inspirados en mis animaciones y mi comunidad.</p>
 
       <div class="games-grid">
 
-        <!-- Card — ¿Puedes domar tu alma? -->
+        <!-- Card 1 — CalFight -->
+        <div class="game-card tilt-card fade-in">
+          <div class="game-thumb">
+            <div class="game-pixel-art">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="80" height="80" style="image-rendering:pixelated">
+                <rect x="14" y="18" width="18" height="44" fill="#ef4444" opacity="0.22"/>
+                <rect x="48" y="18" width="18" height="44" fill="#38bdf8" opacity="0.22"/>
+                <rect x="20" y="28" width="8" height="8" fill="#ef4444"/>
+                <rect x="28" y="36" width="8" height="8" fill="#f5c842"/>
+                <rect x="52" y="28" width="8" height="8" fill="#38bdf8"/>
+                <rect x="44" y="36" width="8" height="8" fill="#f5c842"/>
+                <rect x="36" y="34" width="8" height="12" fill="#ffffff"/>
+                <rect x="34" y="38" width="12" height="4" fill="#f5c842"/>
+              </svg>
+            </div>
+            <div class="game-badge" style="background:#ef4444;color:#fff;">PROYECTO</div>
+          </div>
+          <div class="game-info">
+            <div class="game-tag">Peleas · Web · Proyecto propio</div>
+            <h3 class="game-title">CalFight</h3>
+            <p class="game-desc">Mi juego de peleas web propio. Elige tu luchador, domina los combos y enfréntate en combate directo desde el navegador.</p>
+            <div class="game-meta">
+              <span class="game-controls">🥊 Combate · 🌐 Jugable en web</span>
+            </div>
+            <a href="https://calfight.vercel.app/" target="_blank" rel="noopener noreferrer" class="game-play-btn">▶ JUGAR CALFIGHT ↗</a>
+          </div>
+        </div>
+
+        <!-- Card 2 — ¿Puedes domar tu alma? -->
         <div class="game-card tilt-card fade-in">
           <div class="game-thumb">
             <div class="game-pixel-art">
@@ -379,7 +407,7 @@
                 <circle cx="50" cy="50" r="2" fill="#ffffff"/>
               </svg>
             </div>
-            <div class="game-badge">NUEVO</div>
+            <div class="game-badge">3D</div>
           </div>
           <div class="game-info">
             <div class="game-tag">Introspección · 3D · Personalizado</div>
@@ -392,15 +420,22 @@
           </div>
         </div>
 
-        <!-- Coming soon -->
-        <div class="game-card game-coming fade-in">
-          <div class="game-thumb game-thumb-empty">
-            <span>???</span>
+        <!-- Card 3 — Chibi Dash -->
+        <div class="game-card tilt-card fade-in">
+          <div class="game-thumb">
+            <div class="game-pixel-art">
+              <img src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp" alt="Chibi Dash" style="width:74px;height:74px;object-fit:contain;image-rendering:pixelated;" loading="lazy">
+            </div>
+            <div class="game-badge">NUEVO</div>
           </div>
           <div class="game-info">
-            <div class="game-tag">Próximamente</div>
-            <h3 class="game-title" style="opacity:0.3">Juego 002</h3>
-            <p class="game-desc" style="opacity:0.3">Un nuevo juego está en camino...</p>
+            <div class="game-tag">Arcade · Pixel · Récord local</div>
+            <h3 class="game-title">Chibi Dash</h3>
+            <p class="game-desc">Atrapa esmeraldas, diamantes y estrellas con Jesuluto Chibi para multiplicar tu combo mientras esquivas bloques de TNT.</p>
+            <div class="game-meta">
+              <span class="game-controls">⌨️ Teclado · 🖱️ Mouse · 📱 Táctil</span>
+            </div>
+            <a href="chibi-dash.html" class="game-play-btn">▶ JUGAR AHORA</a>
           </div>
         </div>
 
@@ -680,7 +715,7 @@
 
   <audio id="mpAudio" preload="metadata"></audio>
 
-  <div class="version-badge">v1.6.0</div>
+  <div class="version-badge">v1.7.0</div>
 
   <!-- <script src="protection.js"></script> -->
   <script src="script.js"></script>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chibi Dash — Minijuego | JesulutoXD</title>
+  <link rel="icon" type="image/png" href="Imagenes/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f0e;
+      --surface: #141714;
+      --surface2: #1a1e1a;
+      --green: #6fcf4a;
+      --green-dim: #4a9632;
+      --gold: #f5c842;
+      --red: #ff5e5b;
+      --white: #e8ede8;
+      --muted: #6c7f6c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 32px;
+      background-image:
+        linear-gradient(rgba(111,207,74,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(111,207,74,0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      user-select: none;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      text-decoration: none;
+      border: 1px solid rgba(111,207,74,0.35);
+      padding: 8px 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--surface);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .back-btn:hover { background: rgba(111,207,74,0.12); border-color: var(--green); }
+    .game-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .game-brand span { color: var(--green); }
+
+    .hud {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hud-box {
+      background: var(--surface);
+      border: 2px solid rgba(111,207,74,0.2);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hud-label {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+    .hud-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .hud-val.gold { color: var(--gold); }
+    .hud-val.red { color: var(--red); }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(180deg, #0b1014 0%, #101914 78%, #1e3318 78%, #2c1f14 84%, #1d140d 100%);
+      border: 2px solid rgba(111,207,74,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 13, 11, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+      transition: opacity 0.25s;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+    .overlay h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 800;
+      color: var(--white);
+    }
+    .overlay h1 span { color: var(--green); }
+    .overlay p {
+      font-size: 0.78rem;
+      color: #a3b5a3;
+      max-width: 440px;
+      line-height: 1.65;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--white);
+      margin: 4px 0;
+    }
+    .legend span {
+      background: var(--surface2);
+      border: 1px solid rgba(111,207,74,0.25);
+      padding: 5px 10px;
+    }
+    .play-btn {
+      background: var(--green);
+      color: var(--bg);
+      border: none;
+      padding: 13px 28px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .play-btn:hover {
+      background: #88e05a;
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--green-dim);
+    }
+    .controls-hint {
+      margin-top: 12px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .skin-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 4px 0 6px;
+    }
+    .skin-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface2);
+      border: 2px solid rgba(111,207,74,0.2);
+      color: var(--muted);
+      padding: 6px 8px;
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      transition: border-color 0.2s, transform 0.15s, color 0.2s;
+    }
+    .skin-btn img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .skin-btn:hover { border-color: var(--green); color: var(--white); transform: translateY(-2px); }
+    .skin-btn.active { border-color: var(--green); color: var(--green); background: rgba(111,207,74,0.1); }
+
+    @media (max-width: 600px) {
+      .hud { grid-template-columns: repeat(2, 1fr); }
+      .stage-wrap { aspect-ratio: 4 / 5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html#games" class="back-btn">← Volver al portafolio</a>
+    <div class="game-brand">CHIBI <span>DASH</span></div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box"><span class="hud-label">Puntos</span><span class="hud-val" id="hudScore">0</span></div>
+    <div class="hud-box"><span class="hud-label">Combo</span><span class="hud-val gold" id="hudCombo">x1</span></div>
+    <div class="hud-box"><span class="hud-label">Vidas</span><span class="hud-val red" id="hudLives">♥♥♥</span></div>
+    <div class="hud-box"><span class="hud-label">Récord</span><span class="hud-val gold" id="hudBest">0</span></div>
+  </div>
+
+  <div class="stage-wrap" id="stageWrap">
+    <canvas id="gameCanvas" width="760" height="475"></canvas>
+    <div class="overlay" id="overlay">
+      <h1 id="ovTitle">CHIBI <span>DASH</span></h1>
+      <p id="ovDesc">Ayuda a Jesuluto Chibi a atrapar esmeraldas, diamantes y estrellas doradas mientras esquivas los bloques de TNT.</p>
+      <div class="legend">
+        <span>🟩 Esmeralda +10</span>
+        <span>💎 Diamante +25</span>
+        <span>⭐ Estrella +50</span>
+        <span>🧨 TNT −1 Vida</span>
+      </div>
+      <div class="skin-picker" id="skinPicker">
+        <button type="button" class="skin-btn active" data-src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp">
+          <img src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp" alt="Normal">Normal
+        </button>
+        <button type="button" class="skin-btn" data-src="Imagenes/Frame/Jesuluto Chibi/Chibi_navidad.webp">
+          <img src="Imagenes/Frame/Jesuluto Chibi/Chibi_navidad.webp" alt="Navidad">Navidad
+        </button>
+        <button type="button" class="skin-btn" data-src="Imagenes/Frame/Jesuluto Chibi/Chibi_halloween.webp">
+          <img src="Imagenes/Frame/Jesuluto Chibi/Chibi_halloween.webp" alt="Halloween">Halloween
+        </button>
+        <button type="button" class="skin-btn" data-src="Imagenes/Frame/Jesuluto Chibi/Chibi_chile.webp">
+          <img src="Imagenes/Frame/Jesuluto Chibi/Chibi_chile.webp" alt="Chile">18 Sep
+        </button>
+        <button type="button" class="skin-btn" data-src="Imagenes/Frame/Jesuluto Chibi/Chibi peruano.webp">
+          <img src="Imagenes/Frame/Jesuluto Chibi/Chibi peruano.webp" alt="Peruano">Peruano
+        </button>
+      </div>
+      <button type="button" class="play-btn" id="startBtn">▶ JUGAR AHORA</button>
+    </div>
+  </div>
+
+  <div class="controls-hint">Controles: ← → / A D · Mouse · Táctil (arrastra en pantalla)</div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('overlay');
+      const ovTitle = document.getElementById('ovTitle');
+      const ovDesc = document.getElementById('ovDesc');
+      const startBtn = document.getElementById('startBtn');
+      const hudScore = document.getElementById('hudScore');
+      const hudCombo = document.getElementById('hudCombo');
+      const hudLives = document.getElementById('hudLives');
+      const hudBest = document.getElementById('hudBest');
+
+      const BEST_KEY = 'jxd_chibi_dash_best';
+      let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+      hudBest.textContent = best;
+
+      // Retro Web Audio beeps (sin archivos externos)
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      let audioCtx = null;
+      function beep(freq, dur = 0.08, type = 'square', vol = 0.06) {
+        try {
+          if (!audioCtx) audioCtx = new AudioCtx();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.value = vol;
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      const chibiImg = new Image();
+      chibiImg.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi.webp';
+
+      document.querySelectorAll('#skinPicker .skin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#skinPicker .skin-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          chibiImg.src = btn.dataset.src;
+        });
+      });
+
+      let running = false;
+      let score = 0;
+      let combo = 1;
+      let streak = 0;
+      let lives = 3;
+      let speedMult = 1;
+      let spawnTimer = 0;
+      let lastTime = 0;
+      let shakeTime = 0;
+
+      const player = { x: 380, y: 380, w: 68, h: 68, vx: 0, speed: 460, squish: 0 };
+      const keys = { left: false, right: false };
+      let pointerX = null;
+      const drops = [];
+      const particles = [];
+      const floatTexts = [];
+
+      function updateHud() {
+        hudScore.textContent = score;
+        hudCombo.textContent = 'x' + combo;
+        hudLives.textContent = '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives));
+        hudBest.textContent = best;
+      }
+
+      function spawnParticles(x, y, color, count = 14) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 80 + Math.random() * 190;
+          particles.push({
+            x, y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 40,
+            size: Math.random() < 0.5 ? 5 : 7,
+            color,
+            life: 0.55 + Math.random() * 0.25,
+            maxLife: 0.8
+          });
+        }
+      }
+
+      function spawnDrop() {
+        const r = Math.random();
+        let type = 'emerald';
+        if (r < 0.28) type = 'tnt';
+        else if (r < 0.42) type = 'diamond';
+        else if (r < 0.50) type = 'star';
+
+        drops.push({
+          type,
+          x: 36 + Math.random() * (canvas.width - 72),
+          y: -26,
+          size: type === 'tnt' ? 32 : 26,
+          vy: (155 + Math.random() * 95) * speedMult,
+          rot: 0,
+          vrot: (Math.random() - 0.5) * 3
+        });
+      }
+
+      function drawItem(d) {
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.rotate(d.rot);
+        const s = d.size;
+        if (d.type === 'emerald') {
+          ctx.fillStyle = '#15803d';
+          ctx.fillRect(-s/2, -s/2, s, s);
+          ctx.fillStyle = '#6fcf4a';
+          ctx.fillRect(-s/2 + 4, -s/2 + 4, s - 8, s - 8);
+          ctx.fillStyle = '#bbf7d0';
+          ctx.fillRect(-s/2 + 6, -s/2 + 6, 6, 6);
+        } else if (d.type === 'diamond') {
+          ctx.fillStyle = '#0284c7';
+          ctx.fillRect(-s/2, -s/2, s, s);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(-s/2 + 4, -s/2 + 4, s - 8, s - 8);
+          ctx.fillStyle = '#e0f2fe';
+          ctx.fillRect(-s/2 + 6, -s/2 + 6, 6, 6);
+        } else if (d.type === 'star') {
+          ctx.fillStyle = '#f5c842';
+          ctx.fillRect(-s/2, -4, s, 8);
+          ctx.fillRect(-4, -s/2, 8, s);
+          ctx.fillStyle = '#fff7b2';
+          ctx.fillRect(-5, -5, 10, 10);
+        } else {
+          // TNT block
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(-s/2, -s/2, s, s);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(-s/2, -6, s, 12);
+          ctx.fillStyle = '#111827';
+          ctx.font = 'bold 10px Space Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('TNT', 0, 1);
+        }
+        ctx.restore();
+      }
+
+      function startGame() {
+        score = 0;
+        combo = 1;
+        streak = 0;
+        lives = 3;
+        speedMult = 1;
+        drops.length = 0;
+        particles.length = 0;
+        floatTexts.length = 0;
+        player.x = canvas.width / 2;
+        running = true;
+        overlay.classList.add('hidden');
+        updateHud();
+        beep(520, 0.09);
+        lastTime = performance.now();
+        requestAnimationFrame(loop);
+      }
+
+      function gameOver() {
+        running = false;
+        if (score > best) {
+          best = score;
+          localStorage.setItem(BEST_KEY, String(best));
+        }
+        updateHud();
+        beep(180, 0.25, 'sawtooth', 0.08);
+        ovTitle.innerHTML = 'GAME <span>OVER</span>';
+        ovDesc.textContent = `Puntaje final: ${score} pts · Mejor récord: ${best} pts. ¿Otra partida?`;
+        startBtn.textContent = '↻ VOLVER A JUGAR';
+        overlay.classList.remove('hidden');
+      }
+
+      function loop(now) {
+        if (!running) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        speedMult = 1 + Math.min(1.6, score / 900);
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnDrop();
+          spawnTimer = Math.max(0.28, 0.78 - score / 2200);
+        }
+
+        // Movimiento jugador
+        if (pointerX !== null) {
+          const diff = pointerX - player.x;
+          player.x += diff * Math.min(1, dt * 14);
+        } else {
+          let dir = 0;
+          if (keys.left) dir -= 1;
+          if (keys.right) dir += 1;
+          player.x += dir * player.speed * dt;
+        }
+        player.x = Math.max(player.w / 2 + 8, Math.min(canvas.width - player.w / 2 - 8, player.x));
+        if (player.squish > 0) player.squish = Math.max(0, player.squish - dt * 4);
+        if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+        // Actualizar objetos
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.vy * dt;
+          d.rot += d.vrot * dt;
+
+          // Colisión con Chibi
+          const dx = Math.abs(d.x - player.x);
+          const dy = Math.abs(d.y - player.y);
+          if (dx < (player.w * 0.45 + d.size * 0.45) && dy < (player.h * 0.42 + d.size * 0.45)) {
+            if (d.type === 'tnt') {
+              lives--;
+              streak = 0;
+              combo = 1;
+              shakeTime = 0.25;
+              spawnParticles(d.x, d.y, '#ff5e5b', 22);
+              floatTexts.push({ x: d.x, y: d.y, text: '-1 ♥', color: '#ff5e5b', life: 0.8 });
+              beep(150, 0.16, 'sawtooth', 0.08);
+              drops.splice(i, 1);
+              updateHud();
+              if (lives <= 0) { gameOver(); return; }
+              continue;
+            } else {
+              const pts = (d.type === 'star' ? 50 : d.type === 'diamond' ? 25 : 10) * combo;
+              score += pts;
+              streak++;
+              combo = Math.min(5, 1 + Math.floor(streak / 4));
+              player.squish = 1;
+              const col = d.type === 'star' ? '#f5c842' : d.type === 'diamond' ? '#38bdf8' : '#6fcf4a';
+              spawnParticles(d.x, d.y, col, 14);
+              floatTexts.push({ x: d.x, y: d.y - 10, text: '+' + pts, color: col, life: 0.7 });
+              beep(d.type === 'star' ? 880 : d.type === 'diamond' ? 720 : 580, 0.07);
+              if (score > best) {
+                best = score;
+                localStorage.setItem(BEST_KEY, String(best));
+              }
+              drops.splice(i, 1);
+              updateHud();
+              continue;
+            }
+          }
+
+          if (d.y > canvas.height + 30) {
+            if (d.type !== 'tnt') { streak = 0; combo = 1; updateHud(); }
+            drops.splice(i, 1);
+          }
+        }
+
+        // Partículas y textos flotantes
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 320 * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = floatTexts.length - 1; i >= 0; i--) {
+          const ft = floatTexts[i];
+          ft.y -= 48 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) floatTexts.splice(i, 1);
+        }
+
+        // Render
+        ctx.save();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (shakeTime > 0) {
+          ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
+        }
+
+        // Suelo pixelado
+        const groundY = canvas.height - 54;
+        ctx.fillStyle = '#4a9632';
+        ctx.fillRect(0, groundY, canvas.width, 10);
+        ctx.fillStyle = '#6fcf4a';
+        for (let gx = 0; gx < canvas.width; gx += 32) {
+          ctx.fillRect(gx, groundY, 16, 6);
+        }
+        ctx.fillStyle = '#3b2818';
+        ctx.fillRect(0, groundY + 10, canvas.width, 44);
+
+        // Drops
+        drops.forEach(drawItem);
+
+        // Chibi jugador
+        player.y = groundY - player.h / 2 + 8;
+        const sx = 1 + player.squish * 0.22;
+        const sy = 1 - player.squish * 0.18;
+        ctx.save();
+        ctx.translate(player.x, player.y + player.h / 2);
+        ctx.scale(sx, sy);
+        if (chibiImg.complete && chibiImg.naturalWidth > 0) {
+          ctx.drawImage(chibiImg, -player.w / 2, -player.h, player.w, player.h);
+        } else {
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(-24, -48, 48, 48);
+        }
+        ctx.restore();
+
+        // Partículas
+        for (const p of particles) {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+
+        // Textos flotantes
+        ctx.font = 'bold 14px Space Mono, monospace';
+        ctx.textAlign = 'center';
+        for (const ft of floatTexts) {
+          ctx.globalAlpha = Math.max(0, ft.life / 0.7);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.left = true; pointerX = null; }
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.right = true; pointerX = null; }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      });
+
+      function setPointer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        pointerX = ((clientX - rect.left) / rect.width) * canvas.width;
+      }
+      canvas.addEventListener('mousemove', (e) => { if (running) setPointer(e.clientX); });
+      canvas.addEventListener('touchstart', (e) => { if (running && e.touches[0]) setPointer(e.touches[0].clientX); }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => { if (running && e.touches[0]) setPointer(e.touches[0].clientX); }, { passive: true });
+
+      startBtn.addEventListener('click', startGame);
+    })();
+  </script>
+</body>
+</html>

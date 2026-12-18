@@ -4060,3 +4060,17 @@ body.season-active .chibi-float {
     font-size: 0.58rem;
   }
 }
+
+.games-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 960px) {
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}

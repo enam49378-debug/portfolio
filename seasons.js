@@ -72,7 +72,8 @@
       btnLabel: '🇨🇱 Zapatear',
       bubble: '¡TIKI TIKI TI! ¡VIVA CHILE! 🇨🇱✨',
       notes: ['🇨🇱', '★', '♪'],
-      hat: HATS.chupalla,
+      hat: null,
+      chibiSrc: 'Imagenes/Frame/Jesuluto Chibi/Chibi_chile.webp',
       particleType: 'chile',
       colors: ['#e63946', '#ffffff', '#1d4ed8', '#f5c842'],
       garland: 'chile',
@@ -86,7 +87,8 @@
       btnLabel: '👻 Sustos',
       bubble: '¡BOO! 🎃 ¡FELIZ HALLOWEEN!',
       notes: ['🦇', '👻', '🎃'],
-      hat: HATS.witch,
+      hat: null,
+      chibiSrc: 'Imagenes/Frame/Jesuluto Chibi/Chibi_halloween.webp',
       particleType: 'halloween',
       colors: ['#ff7b1c', '#a855f7', '#facc15', '#ffffff'],
       garland: 'halloween',
@@ -100,7 +102,8 @@
       btnLabel: '❄️ Nevar',
       bubble: '¡FELIZ NAVIDAD! 🎄❄️ HO HO HO',
       notes: ['❄', '★', '♪'],
-      hat: HATS.santa,
+      hat: null,
+      chibiSrc: 'Imagenes/Frame/Jesuluto Chibi/Chibi_navidad.webp',
       particleType: 'snow',
       colors: ['#ffffff', '#bae6fd', '#ef4444', '#22c55e', '#f5c842'],
       garland: 'lights',
@@ -198,7 +201,12 @@
   `;
   document.body.appendChild(banner);
 
-  // ── 3. Accesorio pixelado en el Chibi del Hero ──
+  // ── 3. Sprite temático o accesorio pixelado en el Chibi del Hero ──
+  const chibiSrc = T.chibiSrc || 'Imagenes/Frame/Jesuluto Chibi/Chibi.webp';
+  const chibiHeroEl = document.getElementById('chibiHero');
+  if (chibiHeroEl && T.chibiSrc) {
+    chibiHeroEl.src = T.chibiSrc;
+  }
   const chibiFlyWrap = document.querySelector('.chibi-fly-wrap');
   if (chibiFlyWrap && T.hat) {
     const hatWrap = document.createElement('div');
@@ -388,8 +396,8 @@
           <span>${T.notes[0]}</span><span>${T.notes[1]}</span><span>${T.notes[2]}</span>
         </div>
         <div class="chibi-party-dancer">
-          ${T.hat}
-          <img src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp" alt="Chibi festivo bailando" class="chibi-party-img">
+          ${T.hat || ''}
+          <img src="${chibiSrc}" alt="Chibi festivo bailando" class="chibi-party-img">
         </div>
       </div>
     `;
