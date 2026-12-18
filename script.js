@@ -28,7 +28,7 @@ if (hasFinePointer && cursor && trail) {
   // HOVER EFFECTS EN CLICKABLES
   // ═══════════════════════════════════════════
 
-  document.querySelectorAll('a, button, .work-card, .stat-card, .skill-item, .skin-option, .tool-card').forEach(el => {
+  document.querySelectorAll('a, button, .work-card, .stat-card, .skill-item, .skin-option, .tool-card, .commission-card, .comm-cta, .status-pill, .section-head-link').forEach(el => {
     el.addEventListener('mouseenter', () => {
       cursor.style.transform = 'translate(-50%,-50%) scale(2)';
       trail.style.opacity = '0.5';
@@ -194,22 +194,88 @@ document.querySelectorAll('.skin-option').forEach(btn => {
 });
 
 // ═══════════════════════════════════════════
-// NAV ACTIVE HIGHLIGHT
+// NAV ACTIVE HIGHLIGHT + SCROLL PROGRESS BAR
 // ═══════════════════════════════════════════
 
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
+const scrollProgress = document.getElementById('scrollProgress');
+const mainNav = document.getElementById('mainNav');
 
 window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollProgress && docHeight > 0) {
+    scrollProgress.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+  }
+  if (mainNav) {
+    mainNav.classList.toggle('scrolled', scrollTop > 40);
+  }
+
   let current = '';
   sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    if (scrollTop >= s.offsetTop - 120) current = s.id;
   });
   navLinks.forEach(a => {
     a.style.color = a.getAttribute('href') === '#' + current
       ? 'var(--green)' : '';
   });
-});
+}, { passive: true });
+
+// ═══════════════════════════════════════════
+// CONTADORES ANIMADOS (STATS)
+// ═══════════════════════════════════════════
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const statNums = document.querySelectorAll('.stat-num[data-count]');
+
+if (statNums.length && !prefersReducedMotion) {
+  const statObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      if (isNaN(target)) return;
+
+      const duration = 1100;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(eased * target);
+        el.textContent = val + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+
+  statNums.forEach(el => statObserver.observe(el));
+}
+
+// ═══════════════════════════════════════════
+// 3D TILT + SPOTLIGHT INTERACTIVO EN CARDS
+// ═══════════════════════════════════════════
+
+if (hasFinePointer && !prefersReducedMotion) {
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -6;
+      const ry = ((x / rect.width) - 0.5) * 6;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
 
 // ═══════════════════════════════════════════
 // CHIBI HERO — SQUISH AL TOCAR
