@@ -4,38 +4,41 @@
 
 const cursor = document.getElementById('cursor');
 const trail = document.getElementById('cursorTrail');
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 let tx = 0, ty = 0, cx = 0, cy = 0;
 
-document.addEventListener('mousemove', e => {
-  tx = e.clientX;
-  ty = e.clientY;
-  cursor.style.left = tx + 'px';
-  cursor.style.top = ty + 'px';
-});
+if (hasFinePointer && cursor && trail) {
+  document.addEventListener('mousemove', e => {
+    tx = e.clientX;
+    ty = e.clientY;
+    cursor.style.left = tx + 'px';
+    cursor.style.top = ty + 'px';
+  });
 
-function animTrail() {
-  cx += (tx - cx) * 0.18;
-  cy += (ty - cy) * 0.18;
-  trail.style.left = cx + 'px';
-  trail.style.top = cy + 'px';
-  requestAnimationFrame(animTrail);
+  function animTrail() {
+    cx += (tx - cx) * 0.18;
+    cy += (ty - cy) * 0.18;
+    trail.style.left = cx + 'px';
+    trail.style.top = cy + 'px';
+    requestAnimationFrame(animTrail);
+  }
+  animTrail();
+
+  // ═══════════════════════════════════════════
+  // HOVER EFFECTS EN CLICKABLES
+  // ═══════════════════════════════════════════
+
+  document.querySelectorAll('a, button, .work-card, .stat-card, .skill-item, .skin-option, .tool-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      trail.style.opacity = '0.5';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      trail.style.opacity = '1';
+    });
+  });
 }
-animTrail();
-
-// ═══════════════════════════════════════════
-// HOVER EFFECTS EN CLICKABLES
-// ═══════════════════════════════════════════
-
-document.querySelectorAll('a, button, .work-card, .stat-card, .skill-item, .skin-option').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
-    trail.style.opacity = '0.5';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-    trail.style.opacity = '1';
-  });
-});
 
 // ═══════════════════════════════════════════
 // SCROLL REVEAL (FADE-IN)
@@ -60,18 +63,18 @@ const touchHint = document.getElementById('touchHint');
 
 const SKINS = {
   normal: [
-    'Imagenes/Frame/1.png',
-    'Imagenes/Frame/2.png',
-    'Imagenes/Frame/3.png',
-    'Imagenes/Frame/4.png',
-    'Imagenes/Frame/5.png'
+    'Imagenes/Frame/1.webp',
+    'Imagenes/Frame/2.webp',
+    'Imagenes/Frame/3.webp',
+    'Imagenes/Frame/4.webp',
+    'Imagenes/Frame/5.webp'
   ],
   meid: [
-    'Imagenes/Frame/Meid/1.png',
-    'Imagenes/Frame/Meid/2.png',
-    'Imagenes/Frame/Meid/3.png',
-    'Imagenes/Frame/Meid/4.png',
-    'Imagenes/Frame/Meid/5.png'
+    'Imagenes/Frame/Meid/1.webp',
+    'Imagenes/Frame/Meid/2.webp',
+    'Imagenes/Frame/Meid/3.webp',
+    'Imagenes/Frame/Meid/4.webp',
+    'Imagenes/Frame/Meid/5.webp'
   ]
 };
 
@@ -254,6 +257,7 @@ function toggleDrawer(force) {
   const open = force !== undefined ? force : !navDrawer.classList.contains('open');
   navDrawer.classList.toggle('open', open);
   navHamburger.classList.toggle('open', open);
+  navHamburger.setAttribute('aria-expanded', String(open));
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
@@ -342,7 +346,7 @@ function playLlamaEntrance() {
     height: ${ELEINA_H}px;
   `;
   const eleina = document.createElement('img');
-  eleina.src = 'Imagenes/Frame/Personajes/Eleina.png';
+  eleina.src = 'Imagenes/Frame/Personajes/Eleina.webp';
   eleina.id = 'eleinaImg';
   eleina.style.cssText = `
     width: 100%;
@@ -359,7 +363,7 @@ function playLlamaEntrance() {
   // ── 4. Chibi peruano montado encima de Eleina ──
   // Se sienta sobre el lomo: aprox 55% desde la base de Eleina
   const rider = document.createElement('img');
-  rider.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi peruano.png';
+  rider.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi peruano.webp';
   rider.id = 'chibiRider';
   // Mismo tamaño que el chibi normal (280px)
   // Posición del rider: usa ANIM_CONFIG.rider si el editor la personalizó
@@ -487,7 +491,7 @@ function playLlamaEntrance() {
     rider.style.opacity = '0';
     chibiHero.style.transition = 'none';
     chibiHero.style.opacity = '0';
-    chibiHero.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi peruano.png';
+    chibiHero.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi peruano.webp';
   }, fadeDelay);
 
   llamaTimeout(() => {
@@ -519,7 +523,7 @@ function playLlamaDeparture() {
   chibiHero.style.transition = 'opacity 0.4s ease';
   chibiHero.style.opacity = '0';
   llamaTimeout(() => {
-    chibiHero.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi.png';
+    chibiHero.src = 'Imagenes/Frame/Jesuluto Chibi/Chibi.webp';
     chibiHero.style.opacity = '1';
   }, 400);
 }
@@ -558,8 +562,70 @@ if (wpBack) wpBack.addEventListener('click', closeWallpapers);
 
 // Cerrar con tecla Escape
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && pageWallpapers.classList.contains('slide-in')) {
-    closeWallpapers();
+  if (e.key === 'Escape') {
+    if (ytModal && ytModal.classList.contains('open')) {
+      closeYtModal();
+    } else if (pageWallpapers.classList.contains('slide-in')) {
+      closeWallpapers();
+    }
   }
 });
+
+// ═══════════════════════════════════════════
+// MODAL DE VIDEO YOUTUBE (REPRODUCCIÓN IN-SITE)
+// ═══════════════════════════════════════════
+
+const ytModal = document.getElementById('ytModal');
+const ytModalFrame = document.getElementById('ytModalFrame');
+const ytModalTitle = document.getElementById('ytModalTitle');
+const ytModalExternal = document.getElementById('ytModalExternal');
+const ytModalClose = document.getElementById('ytModalClose');
+let musicWasPlayingBeforeModal = false;
+
+function openYtModal(ytId, title) {
+  if (!ytModal || !ytModalFrame) return;
+  const mpAudio = document.getElementById('mpAudio');
+  if (mpAudio && !mpAudio.paused) {
+    musicWasPlayingBeforeModal = true;
+    mpAudio.pause();
+  } else {
+    musicWasPlayingBeforeModal = false;
+  }
+
+  ytModalTitle.textContent = title || 'Animación';
+  ytModalExternal.href = `https://www.youtube.com/watch?v=${ytId}`;
+  ytModalFrame.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+  ytModal.classList.add('open');
+  ytModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeYtModal() {
+  if (!ytModal || !ytModalFrame) return;
+  ytModal.classList.remove('open');
+  ytModal.setAttribute('aria-hidden', 'true');
+  ytModalFrame.src = '';
+  document.body.style.overflow = '';
+  if (musicWasPlayingBeforeModal) {
+    const mpAudio = document.getElementById('mpAudio');
+    if (mpAudio) mpAudio.play().catch(() => {});
+    musicWasPlayingBeforeModal = false;
+  }
+}
+
+document.querySelectorAll('[data-yt-id]').forEach(trigger => {
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    const ytId = trigger.dataset.ytId;
+    const title = trigger.dataset.ytTitle || '';
+    if (ytId) openYtModal(ytId, title);
+  });
+});
+
+if (ytModalClose) ytModalClose.addEventListener('click', closeYtModal);
+if (ytModal) {
+  ytModal.addEventListener('click', (e) => {
+    if (e.target === ytModal) closeYtModal();
+  });
+}
 

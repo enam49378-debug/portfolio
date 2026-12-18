@@ -27,7 +27,7 @@
     1: 'Transmitiendo',
     2: 'Escuchando',
     3: 'Viendo',
-    5: 'Comptiendo en',
+    5: 'Compitiendo en',
   };
 
   function avatarUrl(hash, size) {

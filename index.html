@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>JesulutoXD — Animator</title>
+  <title>JesulutoXD — Minecraft Animator</title>
+  <meta name="description" content="Portafolio de JesulutoXD: animaciones cinematográficas de Minecraft con BBS Mod, wallpapers descargables y minijuegos interactivos.">
+  <meta name="theme-color" content="#0d0f0e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JesulutoXD — Minecraft Animator">
+  <meta property="og:description" content="Animaciones cinematográficas de Minecraft con BBS Mod, wallpapers y minijuegos personalizados.">
+  <meta property="og:image" content="Imagenes/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JesulutoXD — Minecraft Animator">
+  <meta name="twitter:description" content="Animaciones cinematográficas de Minecraft con BBS Mod, wallpapers y minijuegos personalizados.">
+  <meta name="twitter:image" content="Imagenes/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="Imagenes/icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -27,7 +38,7 @@
       <li><a href="#games" class="nav-games-link">Juegos ↗</a></li>
       <li><a href="#" id="navWallpapers" class="nav-wp-link">Wallpapers ↗</a></li>
     </ul>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Menú">
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menú" aria-expanded="false" aria-controls="navDrawer">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -44,20 +55,25 @@
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-content">
+      <div class="hero-tag">Minecraft Animator · BBS Mod</div>
       <h1>
         <span class="dim">Hola,</span><br>
         soy <span class="accent">Jesuluto</span><span class="dim">XD</span>
       </h1>
+      <p class="hero-desc">Creo animaciones cinematográficas e historias dentro de Minecraft con BBS Mod. Más de 148 animaciones y 100K+ vistas en TikTok y YouTube.</p>
       <div class="hero-cta">
-        <a href="https://www.youtube.com/@jesuluto" class="btn btn-primary" target="_blank" rel="noopener">
+        <a href="#work" class="btn btn-primary">
+          Ver animaciones ↓
+        </a>
+        <a href="https://www.youtube.com/@jesuluto" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           YouTube
         </a>
-        <a href="https://www.tiktok.com/@jesulutoxd" class="btn btn-outline" target="_blank" rel="noopener">
+        <a href="https://www.tiktok.com/@jesulutoxd" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px;"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.77a4.85 4.85 0 0 1-1-.08z"/></svg>
           TikTok
         </a>
-        <a href="https://ko-fi.com/jesulutoxd" class="btn btn-kofi" target="_blank" rel="noopener">
+        <a href="https://ko-fi.com/jesulutoxd" class="btn btn-kofi" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px;"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.494 3.595-.464 1.871.966 1.843 2.845.596 3.812zm7.31 0c-.213.27-.487.41-.8.41-1.078 0-1.954-1.04-1.954-2.325 0-1.285.876-2.325 1.955-2.325 1.078 0 1.954 1.04 1.954 2.325 0 .633-.2 1.205-.524 1.64l-.631-.555z"/></svg>
           Ko-fi
         </a>
@@ -67,7 +83,7 @@
     <!-- Chibi flotando -->
     <div class="chibi-float-wrap">
       <div class="chibi-fly-wrap">
-        <img src="Imagenes/Frame/Jesuluto Chibi/Chibi.png" class="chibi-float" id="chibiHero" alt="Jesuluto Chibi">
+        <img src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp" class="chibi-float" id="chibiHero" alt="Jesuluto Chibi">
       </div>
       <div class="chibi-shadow" id="chibiHeroShadow"></div>
     </div>
@@ -85,7 +101,7 @@
       <!-- BIG CHARACTER with skin selector -->
       <div class="character-scroll-wrap fade-in">
         <div class="character-scroll-stage">
-          <img id="scrollChar" src="Imagenes/Frame/1.png" alt="character" style="position:absolute;left:-148px;top:-75px;width:718px;height:596px;object-fit:contain;cursor:pointer;"/>
+          <img id="scrollChar" src="Imagenes/Frame/1.webp" alt="Personaje interactivo de JesulutoXD" loading="lazy" style="position:absolute;left:-148px;top:-75px;width:718px;height:596px;object-fit:contain;cursor:pointer;"/>
           <div class="char-glow"></div>
           <div class="char-touch-hint" id="touchHint" style="left:307px;top:39px;width:33px;height:33px;">
             <span class="hint-cursor">🔽</span>
@@ -95,11 +111,11 @@
         <!-- Selector de skins -->
         <div class="skin-selector">
           <div class="skin-option active" id="skin-normal" data-skin="normal" title="Normal">
-            <img src="Imagenes/Frame/Selector de skins/Normal/Normal.png" alt="Normal">
+            <img src="Imagenes/Frame/Selector de skins/Normal/Normal.webp" alt="Skin Normal" loading="lazy">
             <span>Normal</span>
           </div>
           <div class="skin-option" id="skin-meid" data-skin="meid" title="Meid">
-            <img src="Imagenes/Frame/Selector de skins/Meid/Meid.png" alt="Meid">
+            <img src="Imagenes/Frame/Selector de skins/Meid/Meid.webp" alt="Skin Meid" loading="lazy">
             <span>Meid</span>
           </div>
         </div>
@@ -121,6 +137,30 @@
         <span class="stat-label">Vistas</span>
       </div>
     </div>
+
+    <!-- HERRAMIENTAS / ESPECIALIDADES -->
+    <div class="tools-strip fade-in">
+      <div class="tool-card">
+        <span class="tool-tag">01 // Motor</span>
+        <h3 class="tool-name">BBS Mod</h3>
+        <p class="tool-desc">Keyframes, cámaras cinematográficas y rigging dentro de Minecraft.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tool-tag">02 // Narrativa</span>
+        <h3 class="tool-name">Storytelling</h3>
+        <p class="tool-desc">Historias musicales y cortos conectados con dirección emocional.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tool-tag">03 // Modelos</span>
+        <h3 class="tool-name">Blockbench &amp; Skins</h3>
+        <p class="tool-desc">Personajes, poses y modelos 3D hechos a medida para cada escena.</p>
+      </div>
+      <div class="tool-card">
+        <span class="tool-tag">04 // Post</span>
+        <h3 class="tool-name">Edición &amp; Ritmo</h3>
+        <p class="tool-desc">Sincronización musical, iluminación y montaje pensado para TikTok y YouTube.</p>
+      </div>
+    </div>
   </section>
 
   <!-- WORK / SHOWREEL -->
@@ -131,8 +171,8 @@
 
       <!-- Card 1 - MmmM Milo J -->
       <div class="work-card fade-in">
-        <a class="work-thumb yt-thumb" href="https://www.youtube.com/watch?v=xfeZ78o4UWc" target="_blank" rel="noopener">
-          <img src="https://img.youtube.com/vi/xfeZ78o4UWc/maxresdefault.jpg" alt="MmmM Milo J | Minecraft" onerror="this.src='https://img.youtube.com/vi/xfeZ78o4UWc/hqdefault.jpg'">
+        <a class="work-thumb yt-thumb" href="https://www.youtube.com/watch?v=xfeZ78o4UWc" data-yt-id="xfeZ78o4UWc" data-yt-title="MmmM Milo J | Minecraft" aria-label="Reproducir MmmM Milo J | Minecraft">
+          <img src="https://img.youtube.com/vi/xfeZ78o4UWc/maxresdefault.jpg" alt="MmmM Milo J | Minecraft" loading="lazy" onerror="this.src='https://img.youtube.com/vi/xfeZ78o4UWc/hqdefault.jpg'">
           <div class="yt-play-btn">
             <svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg">
               <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74 0 13.05 0 24 0 24s0 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C68 34.95 68 24 68 24s0-10.95-1.48-16.26z" fill="#FF0000"/>
@@ -151,14 +191,17 @@
           <div class="work-tag">Animación · Minecraft · Historia</div>
           <h3 class="work-title">MmmM Milo J | Minecraft</h3>
           <p class="work-desc">Buenas gente. Este video se conecta con mi video de A1RE, donde vimos a un chico que perdió a su novia y cayó en una depresión profunda. Este video es la continuación de esa historia...</p>
-          <a href="https://www.youtube.com/watch?v=xfeZ78o4UWc" class="work-link" target="_blank" rel="noopener">Ver en YouTube →</a>
+          <div class="work-actions">
+            <button type="button" class="work-link work-watch-btn" data-yt-id="xfeZ78o4UWc" data-yt-title="MmmM Milo J | Minecraft">▶ Ver aquí</button>
+            <a href="https://www.youtube.com/watch?v=xfeZ78o4UWc" class="work-link work-link-muted" target="_blank" rel="noopener noreferrer">Abrir en YouTube →</a>
+          </div>
         </div>
       </div>
 
       <!-- Card 2 - A1RE Milo J -->
       <div class="work-card fade-in">
-        <a class="work-thumb yt-thumb" href="https://www.youtube.com/watch?v=X1Ck3ApC9uc" target="_blank" rel="noopener">
-          <img src="https://img.youtube.com/vi/X1Ck3ApC9uc/maxresdefault.jpg" alt="A1RE Milo J | Minecraft" onerror="this.src='https://img.youtube.com/vi/X1Ck3ApC9uc/hqdefault.jpg'">
+        <a class="work-thumb yt-thumb" href="https://www.youtube.com/watch?v=X1Ck3ApC9uc" data-yt-id="X1Ck3ApC9uc" data-yt-title="A1RE Milo J | Minecraft" aria-label="Reproducir A1RE Milo J | Minecraft">
+          <img src="https://img.youtube.com/vi/X1Ck3ApC9uc/maxresdefault.jpg" alt="A1RE Milo J | Minecraft" loading="lazy" onerror="this.src='https://img.youtube.com/vi/X1Ck3ApC9uc/hqdefault.jpg'">
           <div class="yt-play-btn">
             <svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg">
               <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74 0 13.05 0 24 0 24s0 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C68 34.95 68 24 68 24s0-10.95-1.48-16.26z" fill="#FF0000"/>
@@ -177,7 +220,10 @@
           <div class="work-tag">Animación · Minecraft · Historia</div>
           <h3 class="work-title">A1RE Milo J | Minecraft</h3>
           <p class="work-desc">La historia que dio inicio a todo. Un chico que pierde a su novia y cae en una depresión profunda — el origen del universo de MmmM.</p>
-          <a href="https://www.youtube.com/watch?v=X1Ck3ApC9uc" class="work-link" target="_blank" rel="noopener">Ver en YouTube →</a>
+          <div class="work-actions">
+            <button type="button" class="work-link work-watch-btn" data-yt-id="X1Ck3ApC9uc" data-yt-title="A1RE Milo J | Minecraft">▶ Ver aquí</button>
+            <a href="https://www.youtube.com/watch?v=X1Ck3ApC9uc" class="work-link work-link-muted" target="_blank" rel="noopener noreferrer">Abrir en YouTube →</a>
+          </div>
         </div>
       </div>
 
@@ -315,6 +361,12 @@
     </div>
   </section>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="nav-logo">Jesuluto<span>XD</span></div>
+    <p class="footer-copy">© 2026 JesulutoXD · Animaciones de Minecraft con BBS Mod</p>
+  </footer>
+
 </div><!-- /page-main -->
 
 <!-- ═══════════════════════ PAGE: WALLPAPERS ═══════════════════════ -->
@@ -337,17 +389,17 @@
 
     <div class="wp-grid">
 
-      <a class="wp-card" href="https://youtu.be/JMNzyCkveL8" target="_blank" rel="noopener">
+      <div class="wp-card">
         <div class="wp-thumb">
-          <img src="https://img.youtube.com/vi/JMNzyCkveL8/maxresdefault.jpg" alt="Wallpaper 1" onerror="this.src='https://img.youtube.com/vi/JMNzyCkveL8/hqdefault.jpg'">
+          <img src="https://img.youtube.com/vi/JMNzyCkveL8/maxresdefault.jpg" alt="Wallpaper 1 — Escena cinematográfica" loading="lazy" onerror="this.src='https://img.youtube.com/vi/JMNzyCkveL8/hqdefault.jpg'">
           <div class="wp-hover">
             <div class="wp-hover-inline">
-              <span class="wp-hover-lbl">
+              <a class="wp-hover-lbl" href="https://youtu.be/JMNzyCkveL8" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M8 5v14l11-7z"/></svg>
                 Ver video
-              </span>
+              </a>
               <span class="wp-hover-sep">|</span>
-              <a class="wp-hover-lbl wp-hover-dl" href="https://drive.google.com/uc?export=download&id=1ZmuHwtasWCUBJOE4bNP5nSBkxgBX4RRN" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+              <a class="wp-hover-lbl wp-hover-dl" href="https://drive.google.com/uc?export=download&id=1ZmuHwtasWCUBJOE4bNP5nSBkxgBX4RRN" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M5 20h14v-2H5v2zm7-18v10.17l-3.59-3.58L7 10l5 5 5-5-1.41-1.41L13 12.17V2h-2z"/></svg>
                 Descargar
               </a>
@@ -358,7 +410,7 @@
           <span class="wp-num">001</span>
           <span class="wp-title">Escena cinematográfica</span>
         </div>
-      </a>
+      </div>
 
       <div class="wp-card wp-coming">
         <div class="wp-thumb wp-thumb-empty"><span>Próximamente</span></div>
@@ -380,6 +432,24 @@
 </div><!-- /page-wallpapers -->
 
   <!-- ═══════════════════════════════════════════
+       YOUTUBE MODAL PLAYER
+  ═══════════════════════════════════════════ -->
+  <div class="yt-modal" id="ytModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
+    <div class="yt-modal-box">
+      <div class="yt-modal-header">
+        <span class="yt-modal-title" id="ytModalTitle">Animación</span>
+        <div class="yt-modal-actions">
+          <a id="ytModalExternal" class="yt-modal-ext" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          <button type="button" class="yt-modal-close" id="ytModalClose" aria-label="Cerrar video">✕</button>
+        </div>
+      </div>
+      <div class="yt-modal-body">
+        <iframe id="ytModalFrame" src="" title="Reproductor de YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
        MUSIC PLAYER
   ═══════════════════════════════════════════ -->
   <div id="music-player">
@@ -390,17 +460,17 @@
       <!-- Cabecera: arte + info de pista -->
       <div class="mp-panel-header">
         <div class="mp-album-art" id="mpAlbumArt" style="width:80px;height:80px;background:var(--surface2);border:1px solid rgba(111,207,74,0.2);overflow:hidden;flex-shrink:0;border-radius:4px;">
-          <img id="mpCover" src="Imagenes/Musica/La vida era mas corta.png" alt="cover" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img id="mpCover" src="Imagenes/Musica/La vida era mas corta.webp" alt="Portada del álbum" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div class="mp-track-info">
           <div class="mp-track-name" id="mpTrackName">MmmM</div>
           <div class="mp-track-artist" id="mpTrackArtist">Milo J &amp; Paula Prieto</div>
           <div class="mp-track-links">
-            <a id="mpYtLink" href="https://music.youtube.com/watch?v=8Z_Vz9lLDK0" target="_blank" title="Ver en YouTube" style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:0.52rem;color:var(--green-dim);letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;margin-right:12px;">
+            <a id="mpYtLink" href="https://music.youtube.com/watch?v=8Z_Vz9lLDK0" target="_blank" rel="noopener noreferrer" title="Ver en YouTube" style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:0.52rem;color:var(--green-dim);letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;margin-right:12px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               Youtube
             </a>
-            <a id="mpSpotifyLink" href="https://open.spotify.com/intl-es/track/6gRT9V6RZGky3jrqPIggr5?si=e6b1b36ab2da4c14" target="_blank" title="Ver en Spotify" style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:0.52rem;color:#1DB954;letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;">
+            <a id="mpSpotifyLink" href="https://open.spotify.com/intl-es/track/6gRT9V6RZGky3jrqPIggr5?si=e6b1b36ab2da4c14" target="_blank" rel="noopener noreferrer" title="Ver en Spotify" style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:0.52rem;color:#1DB954;letter-spacing:0.08em;text-decoration:none;text-transform:uppercase;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.241-3.021-1.858-6.821-2.28-11.3-1.25-.418.1-.841-.16-.94-.58-.1-.418.16-.84.58-.94 4.9-1.12 9.101-.64 12.48 1.44.38.241.5.721.281 1.09zm1.47-3.27c-.301.46-.939.6-1.399.3-3.461-2.121-8.731-2.74-12.821-1.5-.52.16-1.06-.14-1.22-.66-.16-.52.14-1.06.66-1.22 4.68-1.42 10.48-.72 14.48 1.72.46.3.6.939.3 1.36zm.129-3.401c-4.15-2.46-11-2.69-14.96-1.49-.641.19-1.311-.17-1.5-.811-.19-.639.17-1.31.811-1.499 4.55-1.38 12.12-1.11 16.9 1.72.58.34.77 1.08.43 1.65-.34.58-1.081.77-1.681.43z"/></svg>
               Spotify
             </a>
@@ -462,14 +532,20 @@
 
   </div>
 
-  <audio id="mpAudio" preload="auto"></audio>
+  <audio id="mpAudio" preload="metadata"></audio>
 
-  <div class="version-badge">v1.0.0</div>
+  <div class="version-badge">v1.1.0</div>
 
   <!-- <script src="protection.js"></script> -->
   <script src="script.js"></script>
   <script src="music-player.js"></script>
-  <script src="editor.js"></script>
+  <script>
+    if (new URLSearchParams(window.location.search).has('editor')) {
+      const s = document.createElement('script');
+      s.src = 'editor.js';
+      document.body.appendChild(s);
+    }
+  </script>
   <script src="discord-status.js"></script>
   <script src="visit-counter.js"></script>
 

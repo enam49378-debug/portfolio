@@ -9,7 +9,7 @@ const PLAYLIST_RAW = [
     ytId:     '8Z_Vz9lLDK0',
     audioSrc: 'Musica/Milo_J__Paula_Prieto_-_MmmM__Instrumental_.mp3',
     spotifyId: '6gRT9V6RZGky3jrqPIggr5',
-    coverSrc: 'Imagenes/Musica/La vida era mas corta.png'
+    coverSrc: 'Imagenes/Musica/La vida era mas corta.webp'
   },
   {
     title:    'Solifican12',
@@ -113,7 +113,7 @@ function loadTrack(autoplay = true) {
     } else if (t.ytId) {
       mpCover.src = 'https://i.ytimg.com/vi/' + t.ytId + '/mqdefault.jpg';
       // Fallback si la imagen de YT falla
-      mpCover.onerror = () => { mpCover.src = 'Imagenes/Musica/La vida era mas corta.png'; mpCover.onerror = null; };
+      mpCover.onerror = () => { mpCover.src = 'Imagenes/Musica/La vida era mas corta.webp'; mpCover.onerror = null; };
     }
   }
   if (mpYtLink) {
