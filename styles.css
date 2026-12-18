@@ -3487,3 +3487,164 @@ nav.scrolled {
     text-align: left;
   }
 }
+
+/* ═══════════════════════════════════════════
+   WORK TABS, PAGINATION & VERTICAL SHORTS
+   ═══════════════════════════════════════════ */
+.work-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.work-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  background: var(--surface);
+  border: 2px solid rgba(139,99,64,0.35);
+  box-shadow: var(--bevel-recessed);
+  color: var(--stone);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
+}
+.work-tab:hover {
+  border-color: var(--green-dim);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.work-tab.active {
+  background: rgba(111,207,74,0.12);
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: var(--bevel-raised), 0 0 18px rgba(111,207,74,0.14);
+}
+.work-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.65rem;
+  color: var(--white);
+}
+.work-tab.active .work-tab-count {
+  background: var(--green);
+  color: var(--bg);
+  border-color: var(--green);
+  font-weight: 700;
+}
+
+.work-grid-vertical {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.yt-thumb-vertical {
+  aspect-ratio: 9 / 14;
+}
+.work-card-vertical .work-info {
+  padding: 16px 18px;
+}
+.work-card-vertical .work-title {
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+.work-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  border-color: rgba(111,207,74,0.35);
+  background: rgba(111,207,74,0.03);
+}
+.work-cta-inner {
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+@keyframes workCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.work-card-enter {
+  animation: workCardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.work-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.work-page-nums {
+  display: flex;
+  gap: 6px;
+}
+.work-page-btn,
+.work-page-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--surface);
+  color: var(--stone);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
+}
+.work-page-num {
+  min-width: 38px;
+  text-align: center;
+  padding: 9px 10px;
+}
+.work-page-btn:hover:not(:disabled),
+.work-page-num:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-1px);
+}
+.work-page-num.active {
+  background: var(--green);
+  color: var(--bg);
+  border-color: var(--green);
+  font-weight: 700;
+}
+.work-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Modal adaptado a vertical 9:16 para Shorts y Emotes */
+.yt-modal-box.is-short {
+  max-width: 400px;
+}
+.yt-modal-box.is-short .yt-modal-body {
+  aspect-ratio: 9 / 16;
+  max-height: 78vh;
+}
+
+@media (max-width: 900px) {
+  .work-grid-vertical {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .work-grid-vertical {
+    grid-template-columns: 1fr;
+  }
+}

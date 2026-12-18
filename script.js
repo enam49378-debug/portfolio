@@ -259,21 +259,27 @@ if (statNums.length) {
 // ═══════════════════════════════════════════
 
 if (hasFinePointer) {
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rx = ((y / rect.height) - 0.5) * -6;
-      const ry = ((x / rect.width) - 0.5) * 6;
-      card.style.setProperty('--mx', `${x}px`);
-      card.style.setProperty('--my', `${y}px`);
-      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+  function bindTiltCards(root = document) {
+    root.querySelectorAll('.tilt-card').forEach(card => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -6;
+        const ry = ((x / rect.width) - 0.5) * 6;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+  }
+  bindTiltCards();
+  document.addEventListener('workgalleryrendered', () => bindTiltCards(document.getElementById('workGrid') || document));
 }
 
 // ═══════════════════════════════════════════
@@ -641,13 +647,14 @@ document.addEventListener('keydown', (e) => {
 // ═══════════════════════════════════════════
 
 const ytModal = document.getElementById('ytModal');
+const ytModalBox = ytModal ? ytModal.querySelector('.yt-modal-box') : null;
 const ytModalFrame = document.getElementById('ytModalFrame');
 const ytModalTitle = document.getElementById('ytModalTitle');
 const ytModalExternal = document.getElementById('ytModalExternal');
 const ytModalClose = document.getElementById('ytModalClose');
 let musicWasPlayingBeforeModal = false;
 
-function openYtModal(ytId, title) {
+function openYtModal(ytId, title, isShort = false) {
   if (!ytModal || !ytModalFrame) return;
   const mpAudio = document.getElementById('mpAudio');
   if (mpAudio && !mpAudio.paused) {
@@ -657,8 +664,11 @@ function openYtModal(ytId, title) {
     musicWasPlayingBeforeModal = false;
   }
 
+  if (ytModalBox) ytModalBox.classList.toggle('is-short', !!isShort);
   ytModalTitle.textContent = title || 'Animación';
-  ytModalExternal.href = `https://www.youtube.com/watch?v=${ytId}`;
+  ytModalExternal.href = isShort
+    ? `https://www.youtube.com/shorts/${ytId}`
+    : `https://www.youtube.com/watch?v=${ytId}`;
   ytModalFrame.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
   ytModal.classList.add('open');
   ytModal.setAttribute('aria-hidden', 'false');
@@ -678,13 +688,14 @@ function closeYtModal() {
   }
 }
 
-document.querySelectorAll('[data-yt-id]').forEach(trigger => {
-  trigger.addEventListener('click', (e) => {
-    e.preventDefault();
-    const ytId = trigger.dataset.ytId;
-    const title = trigger.dataset.ytTitle || '';
-    if (ytId) openYtModal(ytId, title);
-  });
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-yt-id]');
+  if (!trigger) return;
+  e.preventDefault();
+  const ytId = trigger.dataset.ytId;
+  const title = trigger.dataset.ytTitle || '';
+  const isShort = trigger.dataset.ytShort === '1';
+  if (ytId) openYtModal(ytId, title, isShort);
 });
 
 if (ytModalClose) ytModalClose.addEventListener('click', closeYtModal);
