@@ -420,22 +420,22 @@
           </div>
         </div>
 
-        <!-- Card 3 — Chibi Dash -->
-        <div class="game-card tilt-card fade-in">
+        <!-- Card 3 — Minijuego Estacional de Jesuluto Chibi (cambia según la festividad) -->
+        <div class="game-card tilt-card fade-in" id="seasonalGameCard">
           <div class="game-thumb">
             <div class="game-pixel-art">
-              <img src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp" alt="Chibi Dash" style="width:74px;height:74px;object-fit:contain;image-rendering:pixelated;" loading="lazy">
+              <img id="seasonalGameImg" src="Imagenes/Frame/Jesuluto Chibi/Chibi.webp" alt="Chibi Arcade" style="width:74px;height:74px;object-fit:contain;image-rendering:pixelated;" loading="lazy">
             </div>
-            <div class="game-badge">NUEVO</div>
+            <div class="game-badge" id="seasonalGameBadge">ESTACIONAL</div>
           </div>
           <div class="game-info">
-            <div class="game-tag">Arcade · Pixel · Récord local</div>
-            <h3 class="game-title">Chibi Dash</h3>
-            <p class="game-desc">Atrapa esmeraldas, diamantes y estrellas con Jesuluto Chibi para multiplicar tu combo mientras esquivas bloques de TNT.</p>
+            <div class="game-tag" id="seasonalGameTag">Arcade · Cambia en cada evento</div>
+            <h3 class="game-title" id="seasonalGameTitle">Chibi Dash</h3>
+            <p class="game-desc" id="seasonalGameDesc">Atrapa esmeraldas, diamantes y estrellas con Jesuluto Chibi. ¡Cambia a un minijuego distinto en Halloween, Navidad, 18 de Sep y Aniversario!</p>
             <div class="game-meta">
-              <span class="game-controls">⌨️ Teclado · 🖱️ Mouse · 📱 Táctil</span>
+              <span class="game-controls" id="seasonalGameControls">🎮 5 minijuegos según temporada</span>
             </div>
-            <a href="chibi-dash.html" class="game-play-btn">▶ JUGAR AHORA</a>
+            <a href="chibi-dash.html" id="seasonalGameLink" class="game-play-btn">▶ JUGAR AHORA</a>
           </div>
         </div>
 
@@ -715,7 +715,7 @@
 
   <audio id="mpAudio" preload="metadata"></audio>
 
-  <div class="version-badge">v1.7.0</div>
+  <div class="version-badge">v1.8.0</div>
 
   <!-- <script src="protection.js"></script> -->
   <script src="script.js"></script>

@@ -453,4 +453,82 @@
     }
     playChibiSeasonDance();
   }, 1200);
+
+  // ── 6. Transformar Juego 3 en la tarjeta de #games según el evento ──
+  const SEASON_GAMES = {
+    chile: {
+      badge: '🇨🇱 18 SEP',
+      tag: 'Vuelo · Especial Fiestas Patrias',
+      title: 'Volantín Chibi 🇨🇱',
+      desc: '¡Juego especial del 18! Haz volar a Chibi Chileno entre pilares tricolores sin chocar y junta estrellas chilenas.',
+      controls: '🪁 Espacio / Clic / Táctil para volar',
+      mode: 'chile'
+    },
+    halloween: {
+      badge: '🎃 HALLOWEEN',
+      tag: 'Shooter · Especial Octubre',
+      title: 'Chibi Cazafantasmas 🎃',
+      desc: '¡Juego especial de Halloween! Defiende a Chibi Brujo lanzando magia de calabaza contra oleadas de fantasmas y murciélagos.',
+      controls: '🪄 Clic / Táctil sobre enemigos',
+      mode: 'halloween'
+    },
+    navidad: {
+      badge: '🎄 NAVIDAD',
+      tag: 'Runner · Especial Diciembre',
+      title: 'Trineo Chibi 🎄',
+      desc: '¡Juego especial de Navidad! Corre por tejados nevados, haz doble salto sobre chimeneas de hielo y junta regalos.',
+      controls: '🎁 Espacio / Clic (doble salto)',
+      mode: 'navidad'
+    },
+    anonuevo: {
+      badge: '🎆 AÑO NUEVO',
+      tag: 'Frenzy 30s · Especial Fiesta',
+      title: 'Fiesta Piñata Chibi 🎆',
+      desc: '¡Especial Año Nuevo! Tienes 30 segundos para reventar globos y piñatas doradas evitando las bombas.',
+      controls: '🎉 Clic / Táctil rápido (30s)',
+      mode: 'fiesta'
+    },
+    sanvalentin: {
+      badge: '💘 SAN VALENTÍN',
+      tag: 'Frenzy 30s · Especial Febrero',
+      title: 'Fiesta Piñata Chibi 💘',
+      desc: '¡Especial San Valentín! Revienta globos y piñatas de fiesta en 30 segundos para lograr el mayor combo.',
+      controls: '💖 Clic / Táctil rápido (30s)',
+      mode: 'fiesta'
+    },
+    aniversario: {
+      badge: '🎉 ANIVERSARIO',
+      tag: 'Frenzy 30s · Especial Aniversario',
+      title: 'Fiesta Piñata Chibi 🎉',
+      desc: '¡Especial Aniversario! Tienes 30 segundos para reventar piñatas doradas y globos con Chibi de fiesta.',
+      controls: '🎉 Clic / Táctil rápido (30s)',
+      mode: 'fiesta'
+    },
+    'aniversario-yt': {
+      badge: '🎉 ANIVERSARIO',
+      tag: 'Frenzy 30s · Especial YouTube',
+      title: 'Fiesta Piñata Chibi 🎉',
+      desc: '¡Especial Aniversario de YouTube! Tienes 30 segundos para reventar piñatas doradas y globos con Chibi de fiesta.',
+      controls: '🎉 Clic / Táctil rápido (30s)',
+      mode: 'fiesta'
+    }
+  };
+
+  const sg = SEASON_GAMES[themeKey];
+  if (sg) {
+    const gImg = document.getElementById('seasonalGameImg');
+    const gBadge = document.getElementById('seasonalGameBadge');
+    const gTag = document.getElementById('seasonalGameTag');
+    const gTitle = document.getElementById('seasonalGameTitle');
+    const gDesc = document.getElementById('seasonalGameDesc');
+    const gCtrl = document.getElementById('seasonalGameControls');
+    const gLink = document.getElementById('seasonalGameLink');
+    if (gImg) gImg.src = chibiSrc;
+    if (gBadge) gBadge.textContent = sg.badge;
+    if (gTag) gTag.textContent = sg.tag;
+    if (gTitle) gTitle.textContent = sg.title;
+    if (gDesc) gDesc.textContent = sg.desc;
+    if (gCtrl) gCtrl.textContent = sg.controls;
+    if (gLink) gLink.href = `chibi-dash.html?tema=${sg.mode}`;
+  }
 })();
