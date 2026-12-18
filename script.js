@@ -226,10 +226,9 @@ window.addEventListener('scroll', () => {
 // CONTADORES ANIMADOS (STATS)
 // ═══════════════════════════════════════════
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const statNums = document.querySelectorAll('.stat-num[data-count]');
 
-if (statNums.length && !prefersReducedMotion) {
+if (statNums.length) {
   const statObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -259,7 +258,7 @@ if (statNums.length && !prefersReducedMotion) {
 // 3D TILT + SPOTLIGHT INTERACTIVO EN CARDS
 // ═══════════════════════════════════════════
 
-if (hasFinePointer && !prefersReducedMotion) {
+if (hasFinePointer) {
   document.querySelectorAll('.tilt-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
