@@ -3392,3 +3392,98 @@ nav.scrolled {
     text-align: center;
   }
 }
+
+/* ═══════════════════════════════════════════
+   LIVE STATS BREAKDOWN (YouTube, TikTok, IG, X)
+   ═══════════════════════════════════════════ */
+.stat-sub {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--stone);
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.stats-platforms-wrap {
+  margin-top: 12px;
+}
+.stats-platforms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.platform-stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--bevel-recessed);
+  text-decoration: none;
+  color: var(--white);
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.platform-stat-pill:hover {
+  border-color: var(--green);
+  background: var(--surface2);
+  transform: translateY(-2px);
+}
+.platform-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.platform-pill-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+.platform-pill-handle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+.platform-pill-metrics {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--stone);
+}
+.platform-live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  display: inline-block;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+.stats-updated {
+  margin-top: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .stats-platforms {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .stats-platforms {
+    grid-template-columns: 1fr;
+  }
+  .stats-updated {
+    text-align: left;
+  }
+}

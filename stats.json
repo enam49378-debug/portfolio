@@ -1,0 +1,52 @@
+{
+  "updatedAt": "2026-12-18T23:16:06Z",
+  "startDates": {
+    "earliest": "2023-09-24",
+    "tiktok": "2023-09-24",
+    "youtube": "2024-01-24"
+  },
+  "platforms": {
+    "youtube": {
+      "label": "YouTube",
+      "handle": "@jesuluto",
+      "url": "https://www.youtube.com/@jesuluto",
+      "videos": 92,
+      "views": 686572,
+      "followers": 2790,
+      "autoSynced": true
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "handle": "@jesulutoxd",
+      "url": "https://www.tiktok.com/@jesulutoxd",
+      "videos": 148,
+      "views": 100000,
+      "followers": 0,
+      "likes": 0,
+      "autoSynced": false
+    },
+    "instagram": {
+      "label": "Instagram",
+      "handle": "@jesulutoxdmc",
+      "url": "https://www.instagram.com/jesulutoxdmc/",
+      "videos": 0,
+      "views": 0,
+      "followers": 0,
+      "autoSynced": false
+    },
+    "x": {
+      "label": "X",
+      "handle": "@Jesuluto_Xd",
+      "url": "https://x.com/Jesuluto_Xd",
+      "videos": 0,
+      "views": 0,
+      "followers": 0,
+      "autoSynced": false
+    }
+  },
+  "totals": {
+    "animations": 240,
+    "views": 786572,
+    "followers": 2790
+  }
+}
