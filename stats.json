@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T23:14:33Z",
+  "updatedAt": "2026-12-30T05:29:56Z",
   "startDates": {
     "earliest": "2023-09-24",
     "tiktok": "2023-09-24",
@@ -11,8 +11,8 @@
       "handle": "@jesuluto",
       "url": "https://www.youtube.com/@jesuluto",
       "videos": 93,
-      "views": 695359,
-      "followers": 2800,
+      "views": 695797,
+      "followers": 2810,
       "autoSynced": true
     },
     "tiktok": {
@@ -46,7 +46,7 @@
   },
   "totals": {
     "animations": 312,
-    "views": 2695359,
-    "followers": 45600
+    "views": 2695797,
+    "followers": 45610
   }
 }
